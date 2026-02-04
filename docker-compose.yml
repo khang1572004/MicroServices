@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  rabbitmq-new:
+    image: rabbitmq:3-management
+    container_name: rabbitmq_new
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    networks:
+      - ms-new-network
+
+  sqlserver-new:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver_new
+    ports:
+      - "1434:1433"
+    environment:
+      ACCEPT_EULA: Y
+      SA_PASSWORD: StrongPass@123
+    networks:
+      - ms-new-network
+
+networks:
+  ms-new-network:
+    driver: bridge
